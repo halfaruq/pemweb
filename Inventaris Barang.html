@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Inventaris Barang</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="inventaris-barang.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Inventaris Barang</h1>
+          <p>Catat, cari, dan pantau stok barang di satu tempat.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="btnLaporan">Cetak laporan bulanan</button>
+          <button class="btn primary" id="btnTambah">Tambah barang</button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Ringkasan">
+        <div class="stat"><b id="sJenis">0</b><span>Jenis barang</span></div>
+        <div class="stat"><b id="sTotal">0</b><span>Total unit</span></div>
+      </section>
+
+      <div class="tools">
+        <input
+          type="search"
+          id="cari"
+          placeholder="Cari nama atau kode barang"
+          aria-label="Cari barang"
+        />
+        <select id="fKategori" aria-label="Filter kategori"></select>
+      </div>
+
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Barang</th>
+              <th>Kategori</th>
+              <th>Lokasi</th>
+              <th class="num">Stok</th>
+              <th><span class="sr">Aksi</span></th>
+            </tr>
+          </thead>
+          <tbody id="isi"></tbody>
+        </table>
+        <div class="empty" id="kosong" hidden>
+          Belum ada barang yang cocok. Klik “Tambah barang” untuk mulai
+          mencatat.
+        </div>
+      </div>
+    </div>
+
+    <dialog id="dlg">
+      <form method="dialog" id="frm">
+        <h2 id="dlgJudul">Tambah barang</h2>
+        <label>Nama barang<input id="fNama" required maxlength="60" /></label>
+        <div class="row">
+          <label>Kode<input id="fKode" required maxlength="20" /></label>
+          <label
+            >Kategori<input id="fKat" required maxlength="30" list="dlKat"
+          /></label>
+        </div>
+        <datalist id="dlKat"></datalist>
+        <div class="row">
+          <label
+            >Stok<input id="fStok" type="number" min="0" step="1" required
+          /></label>
+          <label>Lokasi simpan<input id="fLok" maxlength="30" /></label>
+        </div>
+        <div class="foot">
+          <button type="button" class="btn" id="btnBatal">Batal</button>
+          <button type="submit" class="btn primary">Simpan barang</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dlgLap" class="dlgwide">
+      <div class="noprint">
+        <h2>Laporan inventaris bulanan</h2>
+        <div class="lapctl">
+          <label>Pilih bulan<select id="lapBulan"></select></label>
+          <button type="button" class="btn primary" id="btnPdf">
+            Simpan sebagai PDF
+          </button>
+          <button type="button" class="btn" id="btnCetak">Cetak</button>
+          <button type="button" class="btn" id="btnTutupLap">Tutup</button>
+        </div>
+        <p class="kode report-note">
+          Laporan memuat kondisi inventaris terakhir yang tercatat pada bulan
+          yang dipilih. Kamu bisa mencetak atau menyimpan PDF berulang kali.
+          Jika tombol cetak tidak merespons, tekan Ctrl+P.
+        </p>
+        <p id="lapMsg" role="status" class="report-status"></p>
+      </div>
+      <div class="lap" id="lapIsi"></div>
+    </dialog>
+    <dialog id="dlgHapus">
+      <h2>Hapus barang?</h2>
+      <p>
+        “<b id="hapusNama"></b>” akan dihapus dari inventaris. Tindakan ini
+        tidak bisa dibatalkan.
+      </p>
+      <div class="foot">
+        <button type="button" class="btn" id="hapusBatal">Batal</button>
+        <button type="button" class="btn del delete-confirm" id="hapusYa">
+          Ya, hapus
+        </button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="inventaris-barang.js"></script>
+  </body>
+</html>

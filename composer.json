@@ -1,0 +1,9 @@
+{
+  "name": "kuliah/inventaris-barang",
+  "description": "Backend PHP sederhana untuk aplikasi Inventaris Barang dengan MongoDB",
+  "require": {
+    "php": ">=8.1",
+    "ext-mongodb": "*",
+    "mongodb/mongodb": "^2.0"
+  }
+}
